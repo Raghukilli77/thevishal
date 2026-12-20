@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#000000" />
+  <rect x="48" y="48" width="536" height="534" rx="28" fill="#f7f7f7" />
+  <rect x="616" y="48" width="536" height="534" rx="28" fill="#060818" stroke="#00f0ff" stroke-width="2" />
+  <text x="96" y="290" fill="#0b0b0b" font-family="sans-serif" font-weight="800" font-size="64" letter-spacing="-2">ONE IDENTITY.</text>
+  <text x="96" y="360" fill="#555555" font-family="sans-serif" font-weight="600" font-size="26">Vishal Bondu · Classical Mode</text>
+  <text x="664" y="290" fill="#00f0ff" font-family="sans-serif" font-weight="800" font-size="64">TWO WORLDS.</text>
+  <text x="664" y="360" fill="#ff2a5f" font-family="monospace" font-weight="700" font-size="24">VIRTUAL CITY // ANIME MODE</text>
+</svg>

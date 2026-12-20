@@ -257,8 +257,8 @@ export const PORTFOLIO_DATA = {
   },
 
   developer: {
-    name: 'Raghu Veera Durga Killi',
-    shortName: 'Raghu',
+    name: 'Raghu Roy',
+    shortName: 'Roy',
     role: 'Full Stack Developer',
     url: 'https://codebyraghu.vercel.app/',
   },

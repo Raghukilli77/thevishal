@@ -370,18 +370,21 @@ export function IntroSequence({ onSelectWorld, reducedMotion, forceSelection = f
                           alt=""
                           className="anime-preview__avatar"
                           loading="lazy"
+                          decoding="async"
                         />
                         <img
                           src="/anime/red-mascot.jpg"
                           alt=""
                           className="anime-preview__mascot"
                           loading="lazy"
+                          decoding="async"
                         />
                         <img
                           src="/anime/companion-avatar.jpg"
                           alt=""
                           className="anime-preview__avatar"
                           loading="lazy"
+                          decoding="async"
                         />
                       </div>
                     </div>
@@ -395,6 +398,17 @@ export function IntroSequence({ onSelectWorld, reducedMotion, forceSelection = f
                 <p className="world-caption">02. Anime Mode</p>
               </div>
             </div>
+
+            <footer className="selection-credit">
+              Developed by{' '}
+              <a
+                href={PORTFOLIO_DATA.developer.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {PORTFOLIO_DATA.developer.name}
+              </a>
+            </footer>
           </motion.main>
         )}
       </AnimatePresence>

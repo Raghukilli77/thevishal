@@ -370,7 +370,17 @@ export function ClassicalPortfolio({
 
       <footer className="classical-footer">
         <span>© {new Date().getFullYear()} {PORTFOLIO_DATA.owner.name}</span>
-        <span>{PORTFOLIO_DATA.owner.portfolioPlaceholderNote}</span>
+        <span>
+          Developed by{' '}
+          <a
+            href={PORTFOLIO_DATA.developer.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: 3 }}
+          >
+            {PORTFOLIO_DATA.developer.name}
+          </a>
+        </span>
       </footer>
     </div>
   );

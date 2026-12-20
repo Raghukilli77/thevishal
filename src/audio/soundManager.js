@@ -1,32 +1,48 @@
 /**
- * Sound & Haptics Manager (Web Audio API)
+ * Sound & Haptics Manager
  *
  * - OFF by default. Never autoplays.
- * - AudioContext initializes only after an explicit user gesture when sound is enabled.
- * - Generates crisp UI clicks, navigation blips, mode-transition sweeps,
- *   and an optional low-volume ambient synth drone with fade-in/out.
+ * - Plays the custom background music (/audio/theme.mp3) on loop with smooth fade-in/out
+ *   once the user enables sound (and resumes on first user gesture if previously enabled).
+ * - Uses Web Audio API for crisp UI clicks, navigation blips, and mode-transition sweeps.
  * - Persists user preference in localStorage ('vishal_sound_enabled').
- * - Triggers subtle navigator.vibrate() on mobile only when enabled and supported.
  */
 
 const STORAGE_KEY = 'vishal_sound_enabled';
+const MUSIC_URL = '/audio/theme.mp3';
+const TARGET_MUSIC_VOLUME = 0.28;
 
 class SoundManager {
   constructor() {
     this.ctx = null;
     this.enabled = false;
-    this.ambientNodes = null;
+    this.bgm = null;
+    this.fadeTimer = null;
     this.listeners = new Set();
 
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'true') {
-        // Keep preference, but AudioContext still waits for a user gesture
         this.enabled = true;
+        this.attachFirstGestureUnlock();
       }
     } catch {
       // Ignore storage errors
     }
+  }
+
+  attachFirstGestureUnlock() {
+    if (typeof window === 'undefined') return;
+    const unlock = () => {
+      if (this.enabled) {
+        this.ensureContext();
+        this.startAmbient();
+      }
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+    window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+    window.addEventListener('keydown', unlock, { once: true, passive: true });
   }
 
   subscribe(fn) {
@@ -101,7 +117,7 @@ class SoundManager {
     osc.frequency.setValueAtTime(640, now);
     osc.frequency.exponentialRampToValueAtTime(220, now + 0.045);
 
-    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.setValueAtTime(0.055, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
 
     osc.connect(gain);
@@ -122,7 +138,7 @@ class SoundManager {
     osc.frequency.setValueAtTime(520, now);
     osc.frequency.exponentialRampToValueAtTime(860, now + 0.07);
 
-    gain.gain.setValueAtTime(0.045, now);
+    gain.gain.setValueAtTime(0.04, now);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
 
     osc.connect(gain);
@@ -147,7 +163,6 @@ class SoundManager {
     filter.type = 'lowpass';
 
     if (targetMode === 'anime') {
-      // Cyber power-up sweep
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(110, now);
       osc.frequency.exponentialRampToValueAtTime(880, now + 0.65);
@@ -160,10 +175,9 @@ class SoundManager {
       filter.frequency.exponentialRampToValueAtTime(3200, now + 0.55);
 
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.08, now + 0.15);
+      gain.gain.linearRampToValueAtTime(0.07, now + 0.15);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
     } else {
-      // Clean power-down into white
       osc.type = 'sine';
       osc.frequency.setValueAtTime(540, now);
       osc.frequency.exponentialRampToValueAtTime(120, now + 0.45);
@@ -175,7 +189,7 @@ class SoundManager {
       filter.frequency.setValueAtTime(1800, now);
       filter.frequency.exponentialRampToValueAtTime(200, now + 0.45);
 
-      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.setValueAtTime(0.06, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.5);
     }
 
@@ -191,55 +205,59 @@ class SoundManager {
   }
 
   startAmbient() {
-    if (!this.enabled || this.ambientNodes) return;
-    const ctx = this.ensureContext();
-    if (!ctx) return;
+    if (!this.enabled || typeof window === 'undefined') return;
 
-    const now = ctx.currentTime;
-    const osc1 = ctx.createOscillator();
-    const osc2 = ctx.createOscillator();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
+    if (!this.bgm) {
+      const audio = new Audio(MUSIC_URL);
+      audio.loop = true;
+      audio.preload = 'none';
+      audio.volume = 0;
+      this.bgm = audio;
+    }
 
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(65.41, now); // C2
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(98.0, now); // G2
+    if (this.fadeTimer) {
+      clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
+    }
 
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(240, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.linearRampToValueAtTime(0.022, now + 1.8);
-
-    osc1.connect(filter);
-    osc2.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc1.start(now);
-    osc2.start(now);
-
-    this.ambientNodes = { osc1, osc2, gain };
+    this.bgm
+      .play()
+      .then(() => {
+        this.fadeTimer = setInterval(() => {
+          if (!this.bgm || !this.enabled) {
+            clearInterval(this.fadeTimer);
+            this.fadeTimer = null;
+            return;
+          }
+          const nextVol = Math.min(TARGET_MUSIC_VOLUME, this.bgm.volume + 0.025);
+          this.bgm.volume = nextVol;
+          if (nextVol >= TARGET_MUSIC_VOLUME) {
+            clearInterval(this.fadeTimer);
+            this.fadeTimer = null;
+          }
+        }, 60);
+      })
+      .catch(() => {
+        // Browser blocked autoplay until user gesture
+      });
   }
 
   stopAmbient() {
-    if (!this.ambientNodes || !this.ctx) {
-      this.ambientNodes = null;
-      return;
+    if (!this.bgm) return;
+    if (this.fadeTimer) {
+      clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
     }
-    const { osc1, osc2, gain } = this.ambientNodes;
-    const now = this.ctx.currentTime;
-    try {
-      gain.gain.cancelScheduledValues(now);
-      gain.gain.setValueAtTime(gain.gain.value || 0.02, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
-      osc1.stop(now + 0.45);
-      osc2.stop(now + 0.45);
-    } catch {
-      // Ignore already stopped
-    }
-    this.ambientNodes = null;
+    const audio = this.bgm;
+    this.fadeTimer = setInterval(() => {
+      const nextVol = Math.max(0, audio.volume - 0.04);
+      audio.volume = nextVol;
+      if (nextVol <= 0.005) {
+        audio.pause();
+        clearInterval(this.fadeTimer);
+        this.fadeTimer = null;
+      }
+    }, 40);
   }
 }
 

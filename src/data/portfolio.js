@@ -255,6 +255,13 @@ export const PORTFOLIO_DATA = {
     fileName: 'Vishal_Bondu_Resume.pdf',
     note: 'Includes complete BBA Digital Marketing academic record, GymPilot business project, CSC India internship, and certifications.',
   },
+
+  developer: {
+    name: 'Raghu Veera Durga Killi',
+    shortName: 'Raghu',
+    role: 'Full Stack Developer',
+    url: 'https://codebyraghu.vercel.app/',
+  },
 };
 
 export const SECTION_LABELS = {

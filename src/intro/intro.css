@@ -289,6 +289,25 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
+.selection-credit {
+  margin-top: 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.selection-credit a {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.selection-credit a:hover {
+  color: #00f0ff;
+}
+
 /* Classical Preview Panel Internals */
 .classical-preview {
   position: relative;

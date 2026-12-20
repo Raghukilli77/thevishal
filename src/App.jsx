@@ -8,8 +8,8 @@ import { soundManager } from './audio/soundManager';
 import { SkipLink } from './components/shared/SkipLink';
 import { ModeTransitionOverlay } from './components/shared/ModeTransitionOverlay';
 import { IntroSequence } from './intro/IntroSequence';
-import { ClassicalPortfolio } from './modes/classical/ClassicalPortfolio';
 
+const ClassicalPortfolio = lazy(() => import('./modes/classical/ClassicalPortfolio'));
 const AnimePortfolio = lazy(() => import('./modes/anime/AnimePortfolio'));
 
 function PortfolioRouter() {
@@ -109,13 +109,31 @@ function PortfolioRouter() {
         <Route
           path="/classical"
           element={
-            <ClassicalPortfolio
-              activeSection={activeSection}
-              scrollToSection={scrollToSection}
-              onSwitchToAnime={(anchor) => handleSwitchMode('anime', anchor)}
-              onSwitchWorld={handleSwitchWorld}
-              reducedMotion={reducedMotion}
-            />
+            <Suspense
+              fallback={
+                <div
+                  style={{
+                    minHeight: '100vh',
+                    display: 'grid',
+                    placeItems: 'center',
+                    background: '#f7f7f7',
+                    color: '#0b0b0b',
+                    fontFamily: 'var(--font-mono)',
+                    letterSpacing: '0.16em',
+                  }}
+                >
+                  LOADING CLASSICAL MODE...
+                </div>
+              }
+            >
+              <ClassicalPortfolio
+                activeSection={activeSection}
+                scrollToSection={scrollToSection}
+                onSwitchToAnime={(anchor) => handleSwitchMode('anime', anchor)}
+                onSwitchWorld={handleSwitchWorld}
+                reducedMotion={reducedMotion}
+              />
+            </Suspense>
           }
         />
         <Route

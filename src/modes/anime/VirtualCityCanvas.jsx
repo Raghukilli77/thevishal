@@ -35,8 +35,8 @@ function buildDistricts() {
       lines: [summary.text, `Languages: ${languages.map((l) => `${l.name} (${l.level})`).join(' | ')}`],
       accent: '#2DF3FF',
       jp: 'プロフィール',
-      pos: [-5.6, 2.1, -22],
-      rotY: 0.34,
+      pos: [-3.9, 2.0, -22],
+      rotY: 0.24,
       modal: {
         heading: 'Character Profile (About)',
         subtitle: summary.headline,
@@ -55,8 +55,8 @@ function buildDistricts() {
       lines: education.map((e) => `${e.institution} (${e.period}) — ${e.degree}`),
       accent: '#8A3CFF',
       jp: '教育ログ',
-      pos: [5.6, 2.1, -40],
-      rotY: -0.34,
+      pos: [3.9, 2.0, -40],
+      rotY: -0.24,
       modal: {
         heading: 'Training Log (Education)',
         subtitle: 'Academic Foundation',
@@ -71,8 +71,8 @@ function buildDistricts() {
       lines: skills.map((s) => `${s.category}: ${s.items.join(', ')}`),
       accent: '#FF2BD6',
       jp: 'スキル',
-      pos: [-5.4, 2.1, -58],
-      rotY: 0.32,
+      pos: [-3.9, 2.0, -58],
+      rotY: 0.24,
       modal: {
         heading: 'Ability Matrix (Skills)',
         subtitle: 'Grouped Capabilities',
@@ -87,8 +87,8 @@ function buildDistricts() {
       lines: projects.map((p) => `${p.title} — ${p.subtitle}`),
       accent: '#FF1744',
       jp: 'ミッション',
-      pos: [5.4, 2.2, -76],
-      rotY: -0.3,
+      pos: [3.9, 2.0, -76],
+      rotY: -0.24,
       modal: {
         heading: 'Missions (Projects & Case Studies)',
         subtitle: 'Applied Marketing & Research',
@@ -109,8 +109,8 @@ function buildDistricts() {
       lines: experience.map((ex) => `${ex.role} — ${ex.organization} (${ex.period})`),
       accent: '#2DF3FF',
       jp: '経験ログ',
-      pos: [-5.2, 2.2, -94],
-      rotY: 0.3,
+      pos: [-3.9, 2.0, -94],
+      rotY: 0.24,
       modal: {
         heading: 'Field Operations (Experience)',
         subtitle: 'Internship & Practical Business Project',
@@ -128,8 +128,8 @@ function buildDistricts() {
       lines: certifications.map((c) => `${c.title} (${c.issuer})`),
       accent: '#FFD400',
       jp: '認定バッジ',
-      pos: [4.9, 2.1, -112],
-      rotY: -0.28,
+      pos: [3.8, 2.0, -112],
+      rotY: -0.22,
       modal: {
         heading: 'Unlocked Badges (Certifications & Activities)',
         subtitle: 'Verified Credentials & Community Service',
@@ -322,13 +322,13 @@ export function VirtualCityCanvas({
     async function init() {
       const scene = new THREE.Scene();
       scene.background = new THREE.Color('#05060F');
-      scene.fog = new THREE.FogExp2('#05060F', 0.019);
+      scene.fog = new THREE.FogExp2('#05060F', 0.0085);
 
       const camera = new THREE.PerspectiveCamera(
-        isMobile ? 70 : 58,
+        isMobile ? 76 : 64,
         container.clientWidth / container.clientHeight,
         0.1,
-        240
+        280
       );
 
       try {
@@ -507,13 +507,27 @@ export function VirtualCityCanvas({
         const haloMat = new THREE.MeshBasicMaterial({
           color: d.accent,
           transparent: true,
-          opacity: 0.14,
+          opacity: 0.28,
           side: THREE.DoubleSide,
         });
         materials.push(haloMat);
         const halo = new THREE.Mesh(haloGeo, haloMat);
         halo.position.z = -0.32;
         group.add(halo);
+
+        // Outer neon glow rim strips
+        const glowRimGeo = new THREE.PlaneGeometry(9.6, 5.8);
+        const glowRimMat = new THREE.MeshBasicMaterial({
+          color: d.accent,
+          transparent: true,
+          opacity: 0.1,
+          side: THREE.DoubleSide,
+        });
+        geometries.push(glowRimGeo);
+        materials.push(glowRimMat);
+        const glowRim = new THREE.Mesh(glowRimGeo, glowRimMat);
+        glowRim.position.z = -0.45;
+        group.add(glowRim);
 
         scene.add(group);
         interactiveMeshes.push(mesh);
@@ -610,7 +624,7 @@ export function VirtualCityCanvas({
       const onResize = () => {
         if (!container || !renderer || disposed) return;
         const mobileNow = window.innerWidth < 768;
-        camera.fov = mobileNow ? 70 : 58;
+        camera.fov = mobileNow ? 76 : 64;
         camera.aspect = container.clientWidth / container.clientHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(container.clientWidth, container.clientHeight);
@@ -655,11 +669,11 @@ export function VirtualCityCanvas({
 
         // Mobile GO button or joystick up/down drives smooth forward/backward flight
         if (isGoing) {
-          targetProgressRef.current = Math.min(1, targetProgressRef.current + dt * 0.00018);
+          targetProgressRef.current = Math.min(1, targetProgressRef.current + dt * 0.00026);
         } else if (Math.abs(jy) > 0.15) {
           targetProgressRef.current = Math.max(
             0,
-            Math.min(1, targetProgressRef.current - jy * dt * 0.00016)
+            Math.min(1, targetProgressRef.current - jy * dt * 0.00018)
           );
         }
 
@@ -669,10 +683,18 @@ export function VirtualCityCanvas({
         const pos = curve.getPointAt(progressRef.current);
         const lookPos = curve.getPointAt(Math.min(1, progressRef.current + 0.06));
 
-        const px = reducedMotion ? 0 : (mouseX + jx * 1.15) * 0.75;
-        const py = reducedMotion ? 0 : (mouseY + jy * 0.8) * 0.35;
+        const px = reducedMotion ? 0 : mouseX * 0.85;
+        const py = reducedMotion ? 0 : mouseY * 0.4;
         camera.position.set(pos.x + px, pos.y - py, pos.z);
-        camera.lookAt(lookPos.x, lookPos.y, lookPos.z - 8);
+
+        // Allow joystick X/Y to pan and look around the entire 3D space freely
+        const lookOffsetX = reducedMotion ? 0 : jx * 11;
+        const lookOffsetY = reducedMotion ? 0 : -jy * 4.5;
+        camera.lookAt(
+          lookPos.x + lookOffsetX,
+          lookPos.y + lookOffsetY,
+          lookPos.z - 12
+        );
 
         if (!reducedMotion) {
           mascot.position.y = -1.5 + Math.sin(now * 0.002) * 0.14;

@@ -422,7 +422,7 @@
   color: #cbd5e1;
 }
 
-/* Mobile Flight Pad (Joystick + GO) */
+/* Mobile Flight Pad (Joystick + GO) — lightweight transparent, mobile only */
 .anime-mobile-pad {
   display: none;
   position: absolute;
@@ -430,19 +430,17 @@
   left: 14px;
   z-index: 22;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   touch-action: none;
 }
 
 .anime-joystick {
   position: relative;
-  width: 78px;
-  height: 78px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  background: rgba(5, 8, 20, 0.72);
-  border: 1.5px solid rgba(45, 243, 255, 0.45);
-  box-shadow: 0 0 18px rgba(45, 243, 255, 0.2), inset 0 0 14px rgba(45, 243, 255, 0.12);
-  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(45, 243, 255, 0.32);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -450,37 +448,33 @@
 }
 
 .anime-joystick__knob {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #67e8f9, #0284c7);
-  border: 1.5px solid #ffffff;
-  box-shadow: 0 0 14px rgba(45, 243, 255, 0.85);
+  background: rgba(45, 243, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.65);
   pointer-events: none;
 }
 
 .anime-go-btn {
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: rgba(225, 29, 72, 0.88);
-  border: 1.5px solid #fb7185;
-  color: #ffffff;
-  font-family: var(--font-anime-display);
-  font-size: 0.76rem;
-  font-weight: 900;
+  background: rgba(244, 63, 94, 0.2);
+  border: 1px solid rgba(251, 113, 133, 0.55);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.08em;
-  box-shadow: 0 0 20px rgba(244, 63, 94, 0.65);
-  backdrop-filter: blur(10px);
   touch-action: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
 .anime-go-btn--active,
 .anime-go-btn:active {
   transform: scale(0.94);
-  background: #ff1744;
-  box-shadow: 0 0 28px rgba(255, 23, 68, 0.95);
+  background: rgba(244, 63, 94, 0.45);
 }
 
 @media (max-width: 1024px) {
@@ -489,13 +483,10 @@
   }
 }
 
-@media (max-width: 767px), (pointer: coarse) {
+@media (max-width: 767px) {
   .anime-mobile-pad {
     display: flex;
   }
-}
-
-@media (max-width: 767px) {
   .anime-pill-nav {
     top: 78px;
     padding: 4px 6px;

@@ -47,18 +47,21 @@
   transform: translateX(-50%);
 }
 
-/* Virtual City 3D Backdrop */
+/* Virtual City 3D Backdrop (WebGPU / WebGL2 Canvas + HUD Scanline/Vignette) */
 .virtual-city {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  perspective: 1100px;
-  background:
-    radial-gradient(circle at 75% 20%, rgba(168, 85, 247, 0.28), transparent 45%),
-    radial-gradient(circle at 20% 75%, rgba(0, 240, 255, 0.22), transparent 50%),
-    radial-gradient(circle at 52% 88%, rgba(255, 42, 95, 0.24), transparent 46%),
-    #03030a;
+  background: #03030c;
+}
+
+.virtual-city__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .virtual-city__wall {

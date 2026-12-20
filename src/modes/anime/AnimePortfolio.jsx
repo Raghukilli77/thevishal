@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Award,
@@ -15,7 +15,7 @@ import { SoundToggle } from '../../components/shared/SoundToggle';
 import { SwitchWorldButton } from '../../components/shared/SwitchWorldButton';
 import { useDocumentVisible } from '../../hooks/useDocumentVisible';
 import { soundManager } from '../../audio/soundManager';
-import { VirtualCityBackdrop } from './VirtualCityBackdrop';
+import { VirtualCityCanvas } from './VirtualCityCanvas';
 import './anime.css';
 
 const PILL_NAV_IDS = ['hero', 'projects', 'about', 'contact'];
@@ -47,16 +47,16 @@ export function AnimePortfolio({
   const [isMobile, setIsMobile] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth <= 767 : false
   );
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  const pointerRef = useRef({ x: 0, y: 0 });
+  const scrollDepthRef = useRef(0);
   const [reticlePos, setReticlePos] = useState({ x: -100, y: -100, visible: false });
-  const [scrollDepth, setScrollDepth] = useState(0);
   const docVisible = useDocumentVisible();
 
   useEffect(() => {
     const onResize = () => setIsMobile(window.innerWidth <= 767);
     const onScroll = () => {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrollDepth(window.scrollY / max);
+      scrollDepthRef.current = window.scrollY / max;
     };
     window.addEventListener('resize', onResize);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -70,7 +70,7 @@ export function AnimePortfolio({
     if (isMobile || reducedMotion) return;
     const nx = e.clientX / window.innerWidth - 0.5;
     const ny = e.clientY / window.innerHeight - 0.5;
-    setPointer({ x: nx, y: ny });
+    pointerRef.current = { x: nx, y: ny };
     setReticlePos({ x: e.clientX, y: e.clientY, visible: true });
   };
 
@@ -104,11 +104,10 @@ export function AnimePortfolio({
         />
       )}
 
-      {/* 3D Virtual City HUD Wall */}
-      <VirtualCityBackdrop
-        pointer={pointer}
-        scrollDepth={scrollDepth}
-        dimmed={activeSection !== 'hero'}
+      {/* 3D Virtual City WebGPU/WebGL2 Canvas */}
+      <VirtualCityCanvas
+        pointerRef={pointerRef}
+        scrollDepthRef={scrollDepthRef}
         isMobile={isMobile}
         reducedMotion={reducedMotion}
         paused={!docVisible}

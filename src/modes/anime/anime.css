@@ -692,8 +692,16 @@
   }
 }
 
-@media (max-width: 480px) {
-  .anime-nav__actions .sound-toggle span {
+@media (max-width: 640px) {
+  .anime-nav__actions {
+    gap: 6px;
+  }
+  .anime-nav__actions .sound-toggle,
+  .anime-nav__actions .switch-world-btn {
+    padding: 7px 10px;
+  }
+  .anime-nav__actions .sound-toggle span,
+  .anime-nav__actions .switch-world-btn span {
     display: none;
   }
 }

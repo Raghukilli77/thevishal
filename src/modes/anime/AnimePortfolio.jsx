@@ -514,7 +514,7 @@ export function AnimePortfolio({
                 <p className="anime-section-code" style={{ marginTop: 10 }}>
                   EMAIL FREQUENCY
                 </p>
-                <h3 style={{ wordBreak: 'break-word', fontSize: 'clamp(0.9rem, 3.5vw, 1.05rem)' }}>
+                <h3 style={{ overflowWrap: 'anywhere', fontSize: 'clamp(0.82rem, 3.2vw, 1.05rem)' }}>
                   {PORTFOLIO_DATA.owner.email}
                 </h3>
               </a>

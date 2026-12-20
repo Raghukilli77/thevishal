@@ -91,7 +91,7 @@
 }
 
 .intro-split-half--classical {
-  background: #f7f7f7;
+  background: #ffffff;
   color: #0b0b0b;
 }
 
@@ -183,35 +183,35 @@
   text-shadow: 0 0 22px rgba(0, 240, 255, 0.85), 0 0 46px rgba(255, 42, 95, 0.55);
 }
 
-/* Scene 4: Experience Selection (matches reference screenshot) */
+/* Scene 4: Studio-Grade Experience Selection */
 .selection-stage {
   position: relative;
   min-height: 100dvh;
   width: 100%;
-  background: #000000;
+  background: #030307;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 68px clamp(16px, 3vw, 40px) 28px;
+  padding: 64px clamp(16px, 3vw, 40px) 22px;
 }
 
 .selection-header {
   text-align: center;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .selection-kicker {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.28em;
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(255, 255, 255, 0.52);
   margin: 0 0 6px;
 }
 
 .selection-title {
   font-family: var(--font-classical-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #ffffff;
@@ -220,11 +220,12 @@
 
 .selection-grid {
   display: flex;
-  gap: clamp(14px, 2vw, 24px);
+  align-items: stretch;
+  gap: clamp(16px, 2.2vw, 26px);
   width: 100%;
-  max-width: 1380px;
+  max-width: 1360px;
   margin: 0 auto;
-  height: min(74dvh, 720px);
+  height: min(72dvh, 660px);
 }
 
 .world-column {
@@ -232,25 +233,27 @@
   flex-direction: column;
   flex: 1;
   min-width: 0;
+  height: 100%;
   transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.4s ease;
 }
 
 .world-column--expanded {
-  flex: 1.42;
+  flex: 1.45;
 }
 
 .world-column--dimmed {
   flex: 0.92;
-  opacity: 0.62;
-  filter: brightness(0.8);
+  opacity: 0.55;
+  filter: brightness(0.82);
 }
 
 .world-card {
   position: relative;
   flex: 1;
+  height: 100%;
   width: 100%;
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   overflow: hidden;
   padding: 0;
   text-align: left;
@@ -259,61 +262,43 @@
 }
 
 .world-card--classical {
-  background: #f7f7f7;
-  color: #0b0b0b;
-  border-color: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(160deg, #ffffff 0%, #f4f4f5 100%);
+  color: #09090b;
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .world-column--expanded .world-card--classical {
-  box-shadow: 0 24px 70px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 80px rgba(255, 255, 255, 0.16);
 }
 
 .world-card--anime {
-  background: #050510;
+  background: #050611;
   color: #ffffff;
-  border-color: rgba(0, 240, 255, 0.32);
+  border-color: rgba(0, 240, 255, 0.28);
 }
 
 .world-column--expanded .world-card--anime {
   border-color: rgba(0, 240, 255, 0.78);
-  box-shadow: 0 0 48px rgba(0, 240, 255, 0.24), 0 0 90px rgba(255, 42, 95, 0.2);
+  box-shadow: 0 0 54px rgba(0, 240, 255, 0.22), 0 0 96px rgba(255, 23, 68, 0.2);
 }
 
 .world-caption {
-  margin-top: 12px;
+  margin: 12px 0 0;
   text-align: center;
-  font-family: var(--font-classical-body);
-  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: rgba(255, 255, 255, 0.78);
 }
 
-.selection-credit {
-  margin-top: 16px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.54);
-}
-
-.selection-credit a {
-  color: rgba(255, 255, 255, 0.86);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.selection-credit a:hover {
-  color: #00f0ff;
-}
-
-/* Classical Preview Panel Internals */
+/* Classical Preview Panel */
 .classical-preview {
   position: relative;
   height: 100%;
   width: 100%;
-  padding: clamp(20px, 2.8vw, 36px);
+  padding: clamp(22px, 3vw, 38px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -324,7 +309,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: opacity 0.25s ease;
 }
 
 .classical-preview__nav {
@@ -333,54 +317,61 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.09);
   padding-bottom: 14px;
   font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #555555;
+  color: #18181b;
 }
 
 .classical-preview__nav-links {
   display: flex;
-  gap: 16px;
+  gap: 18px;
+  color: #71717a;
+  font-weight: 600;
 }
 
 .classical-preview__body {
   position: relative;
   z-index: 2;
-  my: auto;
+  margin: auto 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 92%;
 }
 
 .classical-preview__label {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.03);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #666666;
+  color: #3f3f46;
 }
 
 .classical-preview__headline {
   font-family: var(--font-classical-display);
-  font-size: clamp(2.1rem, 4.4vw, 4.1rem);
+  font-size: clamp(2.2rem, 4.3vw, 4rem);
   font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 0.94;
-  color: #0b0b0b;
+  color: #09090b;
   margin: 0;
 }
 
 .classical-preview__sub {
-  font-size: clamp(0.85rem, 1.15vw, 1rem);
-  color: #5c5c5c;
-  line-height: 1.5;
+  font-size: clamp(0.86rem, 1.15vw, 1rem);
+  color: #52525b;
+  line-height: 1.55;
   margin: 0;
-  max-width: 42ch;
+  max-width: 40ch;
 }
 
 .classical-preview__cta {
@@ -388,18 +379,20 @@
   align-items: center;
   gap: 8px;
   align-self: flex-start;
-  padding: 11px 20px;
+  padding: 12px 22px;
   border-radius: 999px;
-  background: #0b0b0b;
+  background: #09090b;
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  transition: transform 0.25s ease;
+  letter-spacing: 0.01em;
+  margin-top: 4px;
+  transition: transform 0.25s ease, background-color 0.2s ease;
 }
 
 .world-card--classical:hover .classical-preview__cta {
-  transform: translateX(3px);
+  transform: translateX(4px);
+  background: #18181b;
 }
 
 .classical-preview__footer {
@@ -409,70 +402,66 @@
   justify-content: space-between;
   align-items: center;
   font-size: 0.72rem;
-  color: #777777;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-  padding-top: 12px;
+  font-weight: 500;
+  color: #71717a;
+  border-top: 1px solid rgba(0, 0, 0, 0.09);
+  padding-top: 14px;
 }
 
-/* Anime Preview Panel Internals (Virtual City Spirit) */
+/* Anime Preview Panel (Perspective 3D Cyber Street) */
 .anime-preview {
   position: relative;
   height: 100%;
   width: 100%;
-  padding: clamp(16px, 2.2vw, 28px);
+  padding: clamp(20px, 2.8vw, 34px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
   background:
-    radial-gradient(circle at 75% 22%, rgba(168, 85, 247, 0.35), transparent 45%),
+    radial-gradient(circle at 75% 22%, rgba(168, 85, 247, 0.34), transparent 46%),
     radial-gradient(circle at 22% 72%, rgba(0, 240, 255, 0.28), transparent 48%),
-    radial-gradient(circle at 52% 85%, rgba(255, 42, 95, 0.3), transparent 44%),
-    #050510;
+    radial-gradient(circle at 50% 85%, rgba(255, 23, 68, 0.3), transparent 44%),
+    #04050e;
 }
 
-.anime-preview__hud-wall {
+/* Perspective Floor Grid */
+.anime-preview__grid-floor {
   position: absolute;
-  inset: 0;
+  left: -30%;
+  right: -30%;
+  bottom: -24%;
+  height: 55%;
+  background-image:
+    linear-gradient(to right, rgba(45, 243, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 243, 255, 0.22) 1px, transparent 1px);
+  background-size: 36px 36px;
+  transform: perspective(420px) rotateX(68deg);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 85%);
   pointer-events: none;
-  opacity: 0.85;
 }
 
-.anime-preview__hud-tile {
+/* Vertical Neon Light Pillars */
+.anime-preview__pillar {
   position: absolute;
-  border: 1px solid rgba(0, 240, 255, 0.4);
-  background: rgba(8, 12, 26, 0.75);
-  box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
-  padding: 6px 8px;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: #7dd3fc;
-  letter-spacing: 0.08em;
+  top: 14%;
+  bottom: 14%;
+  width: 3px;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0.75;
 }
 
-.anime-preview__hud-tile--purple {
-  border-color: rgba(168, 85, 247, 0.55);
-  box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
-  color: #e9d5ff;
+.anime-preview__pillar--left {
+  left: 24px;
+  background: linear-gradient(180deg, transparent, #2df3ff, #a855f7, transparent);
+  box-shadow: 0 0 18px rgba(45, 243, 255, 0.7);
 }
 
-.anime-preview__hud-tile--red {
-  border-color: rgba(255, 42, 95, 0.6);
-  box-shadow: 0 0 14px rgba(255, 42, 95, 0.28);
-  color: #fda4af;
-}
-
-.anime-preview__hazard {
-  height: 7px;
-  width: 54px;
-  background: repeating-linear-gradient(
-    -45deg,
-    #facc15 0px,
-    #facc15 5px,
-    #111827 5px,
-    #111827 10px
-  );
-  border-radius: 2px;
+.anime-preview__pillar--right {
+  right: 24px;
+  background: linear-gradient(180deg, transparent, #ff1744, #2f5bff, transparent);
+  box-shadow: 0 0 18px rgba(255, 23, 68, 0.7);
 }
 
 .anime-preview__scanlines {
@@ -492,7 +481,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.78) 100%);
+  background: radial-gradient(circle at center, transparent 42%, rgba(0, 0, 0, 0.75) 100%);
 }
 
 .anime-preview__nav {
@@ -500,84 +489,110 @@
   z-index: 3;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 14px;
+}
+
+.anime-preview__nav-brand {
+  font-family: var(--font-anime-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f43f5e;
+}
+
+.anime-preview__pills {
+  display: flex;
+  gap: 6px;
 }
 
 .anime-preview__pill {
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #ff2a5f;
+  letter-spacing: 0.1em;
+  color: rgba(254, 205, 211, 0.8);
 }
 
 .anime-preview__pill--active {
-  background: #ff2a5f;
+  background: #e11d48;
   color: #ffffff;
-  box-shadow: 0 0 16px rgba(255, 42, 95, 0.75);
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.8);
 }
 
 .anime-preview__center {
   position: relative;
   z-index: 3;
+  margin: auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
+  gap: 16px;
 }
 
-.anime-preview__portraits {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.anime-preview__avatar {
-  width: 68px;
-  height: 68px;
-  border-radius: 12px;
-  object-fit: cover;
-  border: 1.5px solid rgba(0, 240, 255, 0.7);
-  box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
-}
-
-.anime-preview__mascot {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1.5px solid rgba(255, 42, 95, 0.8);
-  box-shadow: 0 0 22px rgba(255, 42, 95, 0.6);
+.anime-preview__label {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 243, 255, 0.4);
+  background: rgba(45, 243, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  color: #67e8f9;
+  text-transform: uppercase;
 }
 
 .anime-preview__billboard {
-  padding: 10px 22px;
-  border: 1.5px solid rgba(0, 240, 255, 0.75);
-  background: rgba(6, 10, 24, 0.84);
-  box-shadow: 0 0 26px rgba(0, 240, 255, 0.32), inset 0 0 18px rgba(168, 85, 247, 0.25);
-  border-radius: 10px;
+  width: min(100%, 400px);
+  padding: 18px 24px;
+  border: 1.5px solid rgba(45, 243, 255, 0.72);
+  background: rgba(6, 10, 24, 0.86);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 36px rgba(45, 243, 255, 0.24), inset 0 0 22px rgba(168, 85, 247, 0.2);
+  border-radius: 14px;
 }
 
 .anime-preview__title {
   font-family: var(--font-anime-display);
-  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  font-size: clamp(2rem, 3.8vw, 3.3rem);
   font-weight: 900;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: #ffffff;
-  text-shadow: 0 0 16px rgba(0, 240, 255, 0.85), 0 0 32px rgba(255, 42, 95, 0.5);
+  text-shadow: 0 0 18px rgba(45, 243, 255, 0.85), 0 0 36px rgba(255, 23, 68, 0.55);
   margin: 0;
 }
 
-.anime-preview__label {
+.anime-preview__sub {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  color: #00f0ff;
-  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #94a3b8;
+  margin: 8px 0 0;
+}
+
+.anime-preview__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #e11d48;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 22px rgba(244, 63, 94, 0.6);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.world-card--anime:hover .anime-preview__cta {
+  transform: translateX(4px);
+  box-shadow: 0 0 30px rgba(244, 63, 94, 0.9);
 }
 
 .anime-preview__footer {
@@ -588,7 +603,28 @@
   align-items: center;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(226, 232, 240, 0.72);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 14px;
+}
+
+.selection-credit {
+  margin-top: 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.selection-credit a {
+  color: rgba(255, 255, 255, 0.86);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.selection-credit a:hover {
+  color: #2df3ff;
 }
 
 /* Mobile Responsive (< 768px): Top/Bottom Horizontal Split */
@@ -626,14 +662,19 @@
   .selection-grid {
     flex-direction: column;
     height: auto;
-    gap: 16px;
+    gap: 18px;
+  }
+
+  .world-column {
+    height: auto;
   }
 
   .world-card {
-    min-height: 290px;
+    min-height: 310px;
   }
 
-  .classical-preview__nav-links {
+  .classical-preview__nav-links,
+  .anime-preview__pills {
     display: none;
   }
 }

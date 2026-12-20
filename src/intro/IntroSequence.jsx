@@ -305,52 +305,24 @@ export function IntroSequence({ onSelectWorld, reducedMotion, forceSelection = f
                   aria-label="Enter 02. Anime Mode — Virtual City Interactive Experience"
                 >
                   <div className="anime-preview">
-                    {/* Parallax HUD wall */}
-                    <div
-                      className="anime-preview__hud-wall"
-                      style={{
-                        transform: reducedMotion
-                          ? 'none'
-                          : `translate3d(${-animeTilt.x}px, ${-animeTilt.y}px, 0)`,
-                        transition: 'transform 0.18s ease-out',
-                      }}
-                      aria-hidden="true"
-                    >
-                      <div className="anime-preview__hud-tile" style={{ top: '12%', left: '6%', width: '130px' }}>
-                        <div>SYS // オンライン</div>
-                        <div className="anime-preview__hazard" style={{ marginTop: 4 }} />
-                      </div>
-                      <div
-                        className="anime-preview__hud-tile anime-preview__hud-tile--purple"
-                        style={{ top: '16%', right: '7%', width: '140px' }}
-                      >
-                        <div>USER POINT: 98.4</div>
-                        <div>接続中 // TOKYO-NET</div>
-                      </div>
-                      <div
-                        className="anime-preview__hud-tile anime-preview__hud-tile--red"
-                        style={{ bottom: '18%', left: '7%', width: '125px' }}
-                      >
-                        <div>ミッション // ACTIVE</div>
-                        <div>ACCESS GRANTED</div>
-                      </div>
-                      <div className="anime-preview__hud-tile" style={{ bottom: '16%', right: '6%', width: '135px' }}>
-                        <div>SEO // SEMRUSH</div>
-                        <div>システム稼働中</div>
-                      </div>
-                    </div>
-
+                    <div className="anime-preview__grid-floor" aria-hidden="true" />
+                    <div className="anime-preview__pillar anime-preview__pillar--left" aria-hidden="true" />
+                    <div className="anime-preview__pillar anime-preview__pillar--right" aria-hidden="true" />
                     <div className="anime-preview__scanlines" aria-hidden="true" />
                     <div className="anime-preview__vignette" aria-hidden="true" />
 
                     {/* Red Pill Nav */}
                     <div className="anime-preview__nav" aria-hidden="true">
-                      <span className="anime-preview__pill anime-preview__pill--active">EXPLORE</span>
-                      <span className="anime-preview__pill">WORKS</span>
-                      <span className="anime-preview__pill">ABOUT</span>
+                      <span className="anime-preview__nav-brand">VISHAL ©26&apos;</span>
+                      <div className="anime-preview__pills">
+                        <span className="anime-preview__pill anime-preview__pill--active">HOME</span>
+                        <span className="anime-preview__pill">ABOUT</span>
+                        <span className="anime-preview__pill">WORKS</span>
+                        <span className="anime-preview__pill">CONTACT</span>
+                      </div>
                     </div>
 
-                    {/* Central Billboard + Avatars + Red Mascot */}
+                    {/* Central Billboard */}
                     <div
                       className="anime-preview__center"
                       style={{
@@ -360,38 +332,19 @@ export function IntroSequence({ onSelectWorld, reducedMotion, forceSelection = f
                         transition: 'transform 0.18s ease-out',
                       }}
                     >
-                      <span className="anime-preview__label">ANIME EXPERIENCE</span>
+                      <span className="anime-preview__label">ANIME EXPERIENCE // VIRTUAL CITY</span>
                       <div className="anime-preview__billboard">
                         <h2 className="anime-preview__title">{PORTFOLIO_DATA.owner.displayTitle}</h2>
+                        <p className="anime-preview__sub">3D FLY-THROUGH • WEBGPU / WEBGL2</p>
                       </div>
-                      <div className="anime-preview__portraits" aria-hidden="true">
-                        <img
-                          src="/anime/vishal-avatar.jpg"
-                          alt=""
-                          className="anime-preview__avatar"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <img
-                          src="/anime/red-mascot.jpg"
-                          alt=""
-                          className="anime-preview__mascot"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <img
-                          src="/anime/companion-avatar.jpg"
-                          alt=""
-                          className="anime-preview__avatar"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
+                      <span className="anime-preview__cta">
+                        Enter Virtual City <ArrowUpRight size={15} aria-hidden="true" />
+                      </span>
                     </div>
 
                     <div className="anime-preview__footer" aria-hidden="true">
-                      <span>VIRTUAL CITY // 3D HUD</span>
-                      <span>ENTER SYSTEM &gt;&gt;</span>
+                      <span>8 Interactive Districts · 3D HUD</span>
+                      <span>システムオンライン</span>
                     </div>
                   </div>
                 </button>

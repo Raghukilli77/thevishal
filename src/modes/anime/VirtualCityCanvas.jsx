@@ -323,10 +323,10 @@ export function VirtualCityCanvas({
       scene.fog = new THREE.FogExp2('#05060F', 0.019);
 
       const camera = new THREE.PerspectiveCamera(
-        60,
+        isMobile ? 70 : 58,
         container.clientWidth / container.clientHeight,
         0.1,
-        260
+        240
       );
 
       try {
@@ -607,6 +607,8 @@ export function VirtualCityCanvas({
 
       const onResize = () => {
         if (!container || !renderer || disposed) return;
+        const mobileNow = window.innerWidth < 768;
+        camera.fov = mobileNow ? 70 : 58;
         camera.aspect = container.clientWidth / container.clientHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(container.clientWidth, container.clientHeight);

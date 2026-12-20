@@ -219,6 +219,15 @@ export function AnimePortfolio({
             <a href={PORTFOLIO_DATA.owner.phoneHref} className="anime-drawer__link">
               <Phone size={14} /> +91 {PORTFOLIO_DATA.owner.phone}
             </a>
+            <a
+              href={PORTFOLIO_DATA.developer.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="anime-drawer__link"
+              style={{ color: '#94a3b8', marginTop: 4 }}
+            >
+              Dev: {PORTFOLIO_DATA.developer.shortName} ({PORTFOLIO_DATA.developer.role})
+            </a>
           </div>
         </div>
       )}
@@ -355,6 +364,17 @@ export function AnimePortfolio({
                 | Phone:{' '}
                 <a href={PORTFOLIO_DATA.owner.phoneHref} style={{ color: '#67e8f9' }}>
                   +91 {PORTFOLIO_DATA.owner.phone}
+                </a>
+              </p>
+              <p style={{ marginTop: 10, fontSize: '0.8rem', color: '#94a3b8' }}>
+                Developed by{' '}
+                <a
+                  href={PORTFOLIO_DATA.developer.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#f8fafc', textDecoration: 'underline' }}
+                >
+                  {PORTFOLIO_DATA.developer.name}
                 </a>
               </p>
             </section>

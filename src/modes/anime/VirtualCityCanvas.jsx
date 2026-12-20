@@ -291,6 +291,8 @@ function makeBillboardTexture(title, subtitle, lines, accent = '#2DF3FF', jp = '
 
 export function VirtualCityCanvas({
   targetProgressRef,
+  joystickRef,
+  goPressedRef,
   onProgressChange,
   onSelectDistrict,
   onHoverDistrict,
@@ -647,14 +649,28 @@ export function VirtualCityCanvas({
           fpsTimer = now;
         }
 
+        const jx = joystickRef?.current?.x || 0;
+        const jy = joystickRef?.current?.y || 0;
+        const isGoing = Boolean(goPressedRef?.current);
+
+        // Mobile GO button or joystick up/down drives smooth forward/backward flight
+        if (isGoing) {
+          targetProgressRef.current = Math.min(1, targetProgressRef.current + dt * 0.00018);
+        } else if (Math.abs(jy) > 0.15) {
+          targetProgressRef.current = Math.max(
+            0,
+            Math.min(1, targetProgressRef.current - jy * dt * 0.00016)
+          );
+        }
+
         progressRef.current += (targetProgressRef.current - progressRef.current) * 0.065;
         onProgressChange?.(progressRef.current);
 
         const pos = curve.getPointAt(progressRef.current);
         const lookPos = curve.getPointAt(Math.min(1, progressRef.current + 0.06));
 
-        const px = reducedMotion ? 0 : mouseX * 0.75;
-        const py = reducedMotion ? 0 : mouseY * 0.35;
+        const px = reducedMotion ? 0 : (mouseX + jx * 1.15) * 0.75;
+        const py = reducedMotion ? 0 : (mouseY + jy * 0.8) * 0.35;
         camera.position.set(pos.x + px, pos.y - py, pos.z);
         camera.lookAt(lookPos.x, lookPos.y, lookPos.z - 8);
 
@@ -696,7 +712,7 @@ export function VirtualCityCanvas({
         renderer.dispose();
       }
     };
-  }, [reducedMotion, targetProgressRef, onProgressChange, onSelectDistrict, onHoverDistrict, onTelemetry, onBackendReady]);
+  }, [reducedMotion, targetProgressRef, joystickRef, goPressedRef, onProgressChange, onSelectDistrict, onHoverDistrict, onTelemetry, onBackendReady]);
 
   return <div ref={mountRef} className="virtual-city__mount" />;
 }

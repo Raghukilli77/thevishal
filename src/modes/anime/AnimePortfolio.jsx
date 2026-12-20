@@ -30,6 +30,10 @@ export function AnimePortfolio({
   reducedMotion,
 }) {
   const targetProgressRef = useRef(0);
+  const joystickRef = useRef({ x: 0, y: 0 });
+  const goPressedRef = useRef(false);
+  const [joyKnob, setJoyKnob] = useState({ x: 0, y: 0 });
+  const [goActive, setGoActive] = useState(false);
   const [scrollPct, setScrollPct] = useState(0);
   const [activeNav, setActiveNav] = useState('HOME');
   const [telemetry, setTelemetry] = useState({ fps: 60, frameMs: 16.6 });
@@ -70,6 +74,8 @@ export function AnimePortfolio({
       {!standardView && (
         <VirtualCityCanvas
           targetProgressRef={targetProgressRef}
+          joystickRef={joystickRef}
+          goPressedRef={goPressedRef}
           onProgressChange={handleProgressChange}
           onSelectDistrict={handleSelectDistrict}
           onHoverDistrict={setHoveringBillboard}
@@ -119,6 +125,90 @@ export function AnimePortfolio({
       <div className="anime-telemetry" aria-hidden="true">
         ENGINE: {backend} | FRAME: {telemetry.frameMs} ms | {telemetry.fps} FPS
       </div>
+
+      {/* Mobile Flight Controller: Virtual Joystick + GO Button */}
+      {!standardView && (
+        <div className="anime-mobile-pad" aria-label="Mobile 3D flight controls">
+          <div
+            className="anime-joystick"
+            role="slider"
+            aria-label="Virtual flight joystick"
+            aria-valuetext="Steer camera and fly"
+            onPointerDown={(e) => {
+              e.currentTarget.setPointerCapture(e.pointerId);
+              const rect = e.currentTarget.getBoundingClientRect();
+              const updateJoy = (clientX, clientY) => {
+                const maxR = rect.width * 0.34;
+                const dx = clientX - (rect.left + rect.width / 2);
+                const dy = clientY - (rect.top + rect.height / 2);
+                const dist = Math.hypot(dx, dy);
+                const clamped = dist > maxR ? maxR / dist : 1;
+                const nx = dx * clamped;
+                const ny = dy * clamped;
+                joystickRef.current = { x: nx / maxR, y: ny / maxR };
+                setJoyKnob({ x: nx, y: ny });
+              };
+              updateJoy(e.clientX, e.clientY);
+            }}
+            onPointerMove={(e) => {
+              if (e.buttons === 0 && e.pointerType === 'mouse') return;
+              if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+              const rect = e.currentTarget.getBoundingClientRect();
+              const maxR = rect.width * 0.34;
+              const dx = e.clientX - (rect.left + rect.width / 2);
+              const dy = e.clientY - (rect.top + rect.height / 2);
+              const dist = Math.hypot(dx, dy);
+              const clamped = dist > maxR ? maxR / dist : 1;
+              const nx = dx * clamped;
+              const ny = dy * clamped;
+              joystickRef.current = { x: nx / maxR, y: ny / maxR };
+              setJoyKnob({ x: nx, y: ny });
+            }}
+            onPointerUp={() => {
+              joystickRef.current = { x: 0, y: 0 };
+              setJoyKnob({ x: 0, y: 0 });
+            }}
+            onPointerCancel={() => {
+              joystickRef.current = { x: 0, y: 0 };
+              setJoyKnob({ x: 0, y: 0 });
+            }}
+          >
+            <div
+              className="anime-joystick__knob"
+              style={{ transform: `translate3d(${joyKnob.x}px, ${joyKnob.y}px, 0)` }}
+            />
+          </div>
+
+          <button
+            type="button"
+            className={`anime-go-btn ${goActive ? 'anime-go-btn--active' : ''}`}
+            aria-label="Hold to fly forward"
+            onPointerDown={() => {
+              soundManager.vibrate(14);
+              goPressedRef.current = true;
+              setGoActive(true);
+            }}
+            onPointerUp={() => {
+              goPressedRef.current = false;
+              setGoActive(false);
+            }}
+            onPointerLeave={() => {
+              goPressedRef.current = false;
+              setGoActive(false);
+            }}
+            onPointerCancel={() => {
+              goPressedRef.current = false;
+              setGoActive(false);
+            }}
+            onClick={() => {
+              // Quick tap also nudges forward cleanly
+              targetProgressRef.current = Math.min(1, targetProgressRef.current + 0.06);
+            }}
+          >
+            GO
+          </button>
+        </div>
+      )}
 
       {/* Bottom-right Controls */}
       <div className="anime-controls">
